@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-const API = CONFIG.supabaseUrl;
+const API = (CONFIG.supabaseUrl || "").replace(/\/+$/, "");
 let token = sessionStorage.getItem("admin_token");
 let etat = {};   // id -> true/false (absent = disponible)
 let resas = [];
@@ -11,6 +11,9 @@ const headers = () => {
 };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fr = d => d ? d.split("-").reverse().join("/") : "";
+const today = () => new Date().toISOString().slice(0,10);
+const estDisponible = id => etat[id]?.disponible !== false ||
+  (!!etat[id]?.indisponible_jusqua && etat[id].indisponible_jusqua < today());
 
 function afficher(connecte){
   $("#login").hidden = connecte;
@@ -26,11 +29,11 @@ function deconnecter(msg){
 async function chargerDispos(){
   $("#panelErr").textContent = "";
   try{
-    const r = await fetch(API + "/rest/v1/appartements_statut?select=id,disponible", {headers: headers()});
+    const r = await fetch(API + "/rest/v1/appartements_statut?select=id,disponible,indisponible_jusqua", {headers: headers()});
     if(r.status === 401) return deconnecter("Session expirée. Reconnectez-vous.");
     if(!r.ok) throw new Error();
     etat = {};
-    (await r.json()).forEach(x => etat[x.id] = x.disponible);
+    (await r.json()).forEach(x => etat[x.id] = x);
     dessiner();
   }catch(e){ $("#panelErr").textContent = "Impossible de charger les appartements. Vérifiez votre connexion."; }
 }
@@ -38,31 +41,47 @@ async function chargerDispos(){
 function dessiner(){
   $("#lots").innerHTML = "";
   APPARTS.forEach(a=>{
-    const ok = etat[a.id] !== false;
+    const ok = estDisponible(a.id);
+    const dateFin = etat[a.id]?.indisponible_jusqua;
     const row = document.createElement("div");
     row.className = "lot";
-    row.innerHTML = `<div><strong>${esc(a.nom)}</strong><span class="etat ${ok ? "" : "off"}">${ok ? "Disponible" : "Indisponible"}</span></div>`;
+    row.innerHTML = `<div><strong>${esc(a.nom)}</strong><span class="etat ${ok ? "" : "off"}"><span class="status-dot ${ok ? "" : "off"}" aria-hidden="true"></span> ${ok ? "Disponible" : "Indisponible"}${!ok && dateFin ? ` jusqu’au ${esc(fr(dateFin))}` : ""}</span></div>`;
+    const controls = document.createElement("div");
+    controls.className = "lot-controls";
+    const dateLabel = document.createElement("label");
+    dateLabel.className = "lot-date";
+    dateLabel.textContent = "Indisponible jusqu’au (facultatif)";
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.min = today();
+    dateInput.value = dateFin && dateFin >= today() ? dateFin : "";
+    dateLabel.appendChild(dateInput);
     const b = document.createElement("button");
     b.type = "button";
     b.className = "btn sm" + (ok ? "" : " ghost");
     b.textContent = ok ? "Mettre indisponible" : "Remettre disponible";
-    b.onclick = () => changer(a.id, !ok, b);
-    row.appendChild(b);
+    b.onclick = () => changer(a.id, !ok, ok ? dateInput.value : "", b);
+    controls.append(dateLabel, b);
+    row.appendChild(controls);
     $("#lots").appendChild(row);
   });
 }
 
-async function changer(id, disponible, btn){
+async function changer(id, disponible, indisponible_jusqua, btn){
+  if(!disponible && indisponible_jusqua && indisponible_jusqua < today()){
+    $("#panelErr").textContent = "La date de fin doit être aujourd’hui ou ultérieure.";
+    return;
+  }
   btn.disabled = true; $("#panelErr").textContent = "";
   try{
     const r = await fetch(API + "/rest/v1/appartements_statut?on_conflict=id", {
       method: "POST",
       headers: {...headers(), "Prefer": "resolution=merge-duplicates,return=minimal"},
-      body: JSON.stringify({id, disponible, updated_at: new Date().toISOString()})
+      body: JSON.stringify({id, disponible, indisponible_jusqua: disponible ? null : (indisponible_jusqua || null), updated_at: new Date().toISOString()})
     });
     if(r.status === 401) return deconnecter("Session expirée. Reconnectez-vous.");
     if(!r.ok) throw new Error();
-    etat[id] = disponible;
+    etat[id] = {disponible, indisponible_jusqua: disponible ? null : (indisponible_jusqua || null)};
   }catch(e){ $("#panelErr").textContent = "La modification n’a pas été enregistrée. Réessayez."; }
   dessiner();
 }

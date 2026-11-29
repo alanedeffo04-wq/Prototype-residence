@@ -16,7 +16,7 @@
   <div class="wrap bar">
     <a class="logo" href="#accueil"><img src="logo.png" alt="Alane House"></a>
     <div class="right">
-      <nav id="nav" aria-label="Navigation principale">
+      <nav id="nav" data-i18n-aria="nav" aria-label="Navigation principale">
         <ul>
           <li><a href="#accueil" data-i18n="nav_home">Accueil</a></li>
           <li><a href="#catalogue" data-i18n="nav_catalog">Catalogue</a></li>
@@ -45,7 +45,7 @@
     </div>
   </section>
 
-  <section class="assure" aria-label="Nos engagements">
+  <section class="assure" data-i18n-aria="commitments" aria-label="Nos engagements">
     <div class="wrap">
       <ul>
         <li>
@@ -80,7 +80,7 @@
         <a class="btn ghost" id="mailContact" href="#" data-i18n="mail_btn">Envoyer un e-mail</a>
       </div>
       <div class="map">
-        <iframe title="Douala, Cameroun" src="https://www.google.com/maps?q=Douala,+Cameroun&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <iframe data-i18n-title="map_title" title="Douala, Cameroun" src="https://www.google.com/maps?q=Douala,+Cameroun&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
   </section>
@@ -89,7 +89,7 @@
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><h3>alane house</h3><p>Douala, Cameroun</p></div>
+      <div><h3>alane house</h3><p data-i18n="location">Douala, Cameroun</p></div>
       <div><h3 data-i18n="f_contact">Contact</h3><p>+00 000 000 000<br>contact@alanehouse.com</p></div>
       <div><h3 data-i18n="f_assist">Assistance</h3><p data-i18n="f_assist_txt">Disponible 24h/24, 7j/7</p></div>
     </div>
@@ -108,6 +108,7 @@
     <div class="info">
       <h2 id="dTitle"></h2><div class="rule"></div>
       <p id="dDesc"></p>
+      <p class="availability-note" id="detailAvailability" aria-live="polite"></p>
       <ul id="dList"></ul>
       <div class="price" id="dPrice"></div>
       <button class="btn" id="dBook">Réserver</button>
@@ -121,6 +122,7 @@
   <form id="form" novalidate>
     <h2 id="bTitle" data-i18n="book_title">Réserver</h2><div class="rule"></div>
     <div class="sum" id="bSum"></div>
+    <p class="availability-note" id="bookingAvailability" aria-live="polite" hidden></p>
     <div class="row">
       <label><span data-i18n="f_last">Nom</span><input type="text" name="nom" autocomplete="family-name" required></label>
       <label><span data-i18n="f_first">Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
@@ -135,11 +137,11 @@
     </div>
     <fieldset>
       <legend data-i18n="f_options">Options</legend>
-      <label><input type="checkbox" name="options" value="Transfert depuis l’aéroport"> <span data-i18n="o1">Transfert depuis l’aéroport</span></label>
-      <label><input type="checkbox" name="options" value="Ménage supplémentaire"> <span data-i18n="o2">Ménage supplémentaire</span></label>
-      <label><input type="checkbox" name="options" value="Petit-déjeuner"> <span data-i18n="o3">Petit-déjeuner</span></label>
-      <label><input type="checkbox" name="options" value="Lit bébé"> <span data-i18n="o4">Lit bébé</span></label>
-      <label><input type="checkbox" name="options" value="Arrivée tardive"> <span data-i18n="o5">Arrivée tardive</span></label>
+      <label><input type="checkbox" name="options" data-option="o1" value="Transfert depuis l’aéroport"> <span data-i18n="o1">Transfert depuis l’aéroport</span></label>
+      <label><input type="checkbox" name="options" data-option="o2" value="Ménage supplémentaire"> <span data-i18n="o2">Ménage supplémentaire</span></label>
+      <label><input type="checkbox" name="options" data-option="o3" value="Petit-déjeuner"> <span data-i18n="o3">Petit-déjeuner</span></label>
+      <label><input type="checkbox" name="options" data-option="o4" value="Lit bébé"> <span data-i18n="o4">Lit bébé</span></label>
+      <label><input type="checkbox" name="options" data-option="o5" value="Arrivée tardive"> <span data-i18n="o5">Arrivée tardive</span></label>
     </fieldset>
     <label><span data-i18n="f_other">Autre demande (facultatif)</span><textarea name="message" rows="3"></textarea></label>
     <div class="err" id="err" role="alert"></div>
