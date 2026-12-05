@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Résidence meublée en centre-ville</title>
-<meta name="description" content="Appartements meublés en plein centre-ville. Assistance 24h/24 et sécurité.">
+<title>Alan House | Appartements meublés à Douala</title>
+<meta name="description" content="Découvrez les appartements meublés Alan House à Douala et adressez votre demande de séjour à l’établissement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="public-site">
+<a class="skip-link" href="#contenu" data-i18n="skip_content">Aller au contenu</a>
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#accueil"><img src="logo.png" alt="Alane House"></a>
+    <a class="logo" href="#accueil"><img src="logo.png" alt="Alan House"></a>
     <div class="right">
       <nav id="nav" data-i18n-aria="nav" aria-label="Navigation principale">
         <ul>
@@ -32,52 +33,106 @@
   </div>
 </header>
 
-<main>
+<main id="contenu">
   <section class="hero" id="accueil">
-    <!-- Remplacez par votre vidéo : assets/residence.mp4 -->
     <video autoplay muted loop playsinline poster="video.mp4" aria-hidden="true">
       <source src="video.mp4" type="video/mp4">
     </video>
     <div class="in wrap">
-      <h1 data-i18n="hero_title">Séjournez au cœur de la ville, comme chez vous</h1>
-      <p data-i18n="hero_text">Des appartements meublés et équipés, à deux pas de tout. Choisissez le vôtre et réservez en quelques minutes.</p>
+      <p class="eyebrow" data-i18n="hero_eyebrow">Alan House · Douala</p>
+      <h1 data-i18n="hero_title">Des appartements meublés à Douala, pensés pour vos séjours</h1>
+      <p data-i18n="hero_text">Découvrez les logements Alan House et adressez votre demande de séjour à notre équipe. Toute réservation est confirmée par l’établissement.</p>
       <a class="btn" href="#catalogue" data-i18n="hero_btn">Voir les appartements</a>
+      <a class="hero-contact" href="#contact" data-i18n="hero_contact">Parler à Alan House</a>
     </div>
   </section>
 
-  <section class="assure" data-i18n-aria="commitments" aria-label="Nos engagements">
-    <div class="wrap">
-      <ul>
-        <li>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/><path d="M19.5 20c0 1.5-2 2-5 2"/></svg>
-          <h3 data-i18n="a1">Assistance 24h/24</h3>
-        </li>
-        <li>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <h3 data-i18n="a2">Plein centre-ville</h3>
-        </li>
-        <li>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-          <h3 data-i18n="a3">Sécurité</h3>
-        </li>
-      </ul>
+  <section class="intro-section reveal" aria-labelledby="intro-title">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="eyebrow" data-i18n="intro_eyebrow">L’esprit Alan House</p>
+        <h2 id="intro-title" data-i18n="intro_title">Un lieu à soi, le temps de votre séjour.</h2>
+      </div>
+      <p class="intro-copy" data-i18n="intro_text">Alan House propose des appartements meublés à Douala. Parcourez les logements, consultez leurs informations et échangez avec l’équipe pour préparer votre séjour.</p>
     </div>
   </section>
 
-  <section class="pad" id="catalogue">
+  <section class="benefits-section reveal" aria-labelledby="benefits-title">
     <div class="wrap">
-      <h2 data-i18n="cat_title">Catalogue</h2><div class="rule"></div>
+      <p class="eyebrow" data-i18n="benefits_eyebrow">L’essentiel, simplement</p>
+      <h2 id="benefits-title" data-i18n="benefits_title">Pourquoi choisir Alan House ?</h2>
+      <div class="benefits-grid">
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M9 20v-6h6v6"/></svg></span>
+          <h3 data-i18n="benefit_home_title">Des logements meublés</h3>
+          <p data-i18n="benefit_home_text">Des appartements aménagés pour vous accueillir à Douala.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span>
+          <h3 data-i18n="benefit_choice_title">Quatre logements à découvrir</h3>
+          <p data-i18n="benefit_choice_text">Chaque fiche présente les détails disponibles pour vous aider à choisir.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
+          <h3 data-i18n="benefit_contact_title">Une demande, puis confirmation</h3>
+          <p data-i18n="benefit_contact_text">Chaque demande de séjour est à confirmer par l’établissement.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad catalog-section reveal" id="catalogue">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="cat_eyebrow">Votre prochain séjour</p>
+      <h2 data-i18n="cat_title">Catalogue</h2>
+      <p class="section-intro" data-i18n="cat_intro">Découvrez les quatre logements Alan House à Douala.</p>
+      <div class="rule"></div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
 
-  <section class="pad contact" id="contact">
-    <div class="wrap">
-      <h2 data-i18n="contact_title">Contact</h2><div class="rule"></div>
-      <p data-i18n="contact_text">Besoin d’informations ? Posez-nous vos questions, nous vous répondons rapidement.</p>
-      <div class="acts">
-        <a class="btn wa" id="waContact" href="#" target="_blank" rel="noopener" data-i18n="wa_btn">Écrire sur WhatsApp</a>
-        <a class="btn ghost" id="mailContact" href="#" data-i18n="mail_btn">Envoyer un e-mail</a>
+  <section class="faq-section reveal" aria-labelledby="faq-title">
+    <div class="wrap faq-layout">
+      <div class="faq-heading">
+        <p class="eyebrow" data-i18n="faq_eyebrow">À savoir</p>
+        <h2 id="faq-title" data-i18n="faq_title">Questions fréquentes</h2>
+        <p data-i18n="faq_intro">Les informations propres à votre séjour sont à confirmer directement avec Alan House.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary data-i18n="faq_booking_q">Comment faire une demande de réservation ?</summary>
+          <p data-i18n="faq_booking_a">Choisissez un logement et envoyez le formulaire de demande, ou contactez Alan House. L’envoi n’est pas une confirmation : l’établissement doit confirmer la réservation.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq_price_q">Les tarifs affichés sont-ils définitifs ?</summary>
+          <p data-i18n="faq_price_a">Les tarifs indiqués sur les fiches sont ceux actuellement renseignés. Confirmez le tarif et les éventuelles options avec Alan House avant votre séjour.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq_arrival_q">Comment s’organise l’arrivée ?</summary>
+          <p data-i18n="faq_arrival_a">Les modalités d’arrivée sont à convenir avec l’établissement. Indiquez vos dates et vos questions dans votre demande afin de les préciser avec l’équipe.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq_stay_q">Puis-je poser une question sur la durée du séjour ?</summary>
+          <p data-i18n="faq_stay_a">Oui. Précisez la durée envisagée dans le champ de message ou lors de votre échange avec Alan House ; les conditions seront confirmées par l’établissement.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq_contact_q">Comment contacter Alan House ?</summary>
+          <p data-i18n="faq_contact_a">Utilisez les boutons WhatsApp ou e-mail dans la section Contact pour adresser votre question à l’équipe.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad contact reveal" id="contact">
+    <div class="wrap contact-layout">
+      <div class="contact-copy">
+        <p class="eyebrow" data-i18n="contact_eyebrow">Parlons de votre séjour</p>
+        <h2 data-i18n="contact_title">Contactez Alan House</h2>
+        <p data-i18n="contact_text">Une question sur un logement ou votre séjour à Douala ? Écrivez-nous. Toute réservation doit être confirmée par l’établissement.</p>
+        <div class="acts">
+          <a class="btn wa" id="waContact" href="#" target="_blank" rel="noopener" data-i18n="wa_btn">Écrire sur WhatsApp</a>
+          <a class="btn ghost" id="mailContact" href="#" data-i18n="mail_btn">Envoyer un e-mail</a>
+        </div>
       </div>
       <div class="map">
         <iframe data-i18n-title="map_title" title="Douala, Cameroun" src="https://www.google.com/maps?q=Douala,+Cameroun&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -89,11 +144,11 @@
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><h3>alane house</h3><p data-i18n="location">Douala, Cameroun</p></div>
-      <div><h3 data-i18n="f_contact">Contact</h3><p>+00 000 000 000<br>contact@alanehouse.com</p></div>
-      <div><h3 data-i18n="f_assist">Assistance</h3><p data-i18n="f_assist_txt">Disponible 24h/24, 7j/7</p></div>
+      <div class="footer-brand"><img src="logo.png" alt="Alan House"><p data-i18n="footer_tagline">Appartements meublés à Douala</p></div>
+      <div><h3 data-i18n="f_contact">Contact</h3><p data-i18n="footer_contact">Pour toute question ou demande de séjour, contactez Alan House.</p><a href="#contact" class="footer-link" data-i18n="footer_contact_link">Accéder aux contacts</a></div>
+      <div><h3 data-i18n="footer_location_title">Localisation</h3><p data-i18n="location">Douala, Cameroun</p></div>
     </div>
-    <small>© <span id="yr"></span> alane_house. <span data-i18n="rights">Tous droits réservés.</span></small>
+    <small>© <span id="yr"></span> Alan House. <span data-i18n="rights">Tous droits réservés.</span></small>
   </div>
 </footer>
 
@@ -120,8 +175,10 @@
 <dialog id="dlgBook" aria-labelledby="bTitle">
   <button class="close" data-close data-i18n-aria="close" aria-label="Fermer">×</button>
   <form id="form" novalidate>
-    <h2 id="bTitle" data-i18n="book_title">Réserver</h2><div class="rule"></div>
+  <p class="eyebrow" data-i18n="request_eyebrow">Votre séjour</p>
+  <h2 id="bTitle" data-i18n="book_title">Envoyer une demande</h2><div class="rule"></div>
     <div class="sum" id="bSum"></div>
+  <p class="form-note" data-i18n="request_note">Ce formulaire prépare votre demande et ouvre WhatsApp. Validez son envoi dans l’application. Toute réservation sera confirmée par l’établissement ; aucun paiement en ligne n’est effectué ici.</p>
     <p class="availability-note" id="bookingAvailability" aria-live="polite" hidden></p>
     <div class="row">
       <label><span data-i18n="f_last">Nom</span><input type="text" name="nom" autocomplete="family-name" required></label>
@@ -136,7 +193,8 @@
       <label><span data-i18n="f_out">Date de départ</span><input type="date" name="depart" required></label>
     </div>
     <fieldset>
-      <legend data-i18n="f_options">Options</legend>
+      <legend data-i18n="f_options">Demandes à préciser</legend>
+      <p class="fieldset-note" data-i18n="options_note">Ces demandes sont à confirmer par l’établissement et ne constituent pas des services garantis.</p>
       <label><input type="checkbox" name="options" data-option="o1" value="Transfert depuis l’aéroport"> <span data-i18n="o1">Transfert depuis l’aéroport</span></label>
       <label><input type="checkbox" name="options" data-option="o2" value="Ménage supplémentaire"> <span data-i18n="o2">Ménage supplémentaire</span></label>
       <label><input type="checkbox" name="options" data-option="o3" value="Petit-déjeuner"> <span data-i18n="o3">Petit-déjeuner</span></label>
@@ -145,11 +203,11 @@
     </fieldset>
     <label><span data-i18n="f_other">Autre demande (facultatif)</span><textarea name="message" rows="3"></textarea></label>
     <div class="err" id="err" role="alert"></div>
-    <button class="btn wa" type="submit" id="send" data-i18n="send">Envoyer</button>
+    <button class="btn wa" type="submit" id="send" data-i18n="send">Transmettre ma demande</button>
   </form>
   <div class="ok" id="ok" hidden>
-    <h2 data-i18n="sent_title">Demande envoyée</h2><div class="rule"></div>
-    <p data-i18n="sent_text">Merci ! Votre demande a bien été transmise. Nous vous recontactons très vite.</p>
+    <h2 data-i18n="sent_title">Demande transmise</h2><div class="rule"></div>
+    <p data-i18n="sent_text">Votre demande a été transmise à Alan House via WhatsApp. Elle ne constitue pas une réservation confirmée : l’établissement doit vous confirmer les modalités du séjour.</p>
     <p style="margin-top:24px"><button class="btn ghost" data-close data-i18n="close_btn">Fermer</button></p>
   </div>
 </dialog>
